@@ -17,9 +17,9 @@ url: "https://devsangho.github.io/DETOX-public/"
 repository-code: "https://github.com/devsangho/DETOX-public"
 abstract: >-
   DETOX is a runtime defense for vision-language-action robot policies. It reads
-  only the robot's own trusted telemetry and replaces the next command with a hold
-  before a backdoored or hijacked policy drops an object, pushes a bystander, or
-  moves too fast.
+  only the robot's own trusted telemetry and holds the robot on an alarm, a last
+  line of defense against an attacked policy that drops an object, pushes with
+  excessive force, or moves at excessive speed.
 keywords:
   - VLA safety
   - VLA defense
