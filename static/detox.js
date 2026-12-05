@@ -802,7 +802,7 @@
     const M = ['DETOX', 'Per-channel limits', 'Bera', 'FAIL-Detect', 'ActFovea', 'SafeLoop', 'VLA-FAIL'];
     const V = {
       release: [99.1, 0.0, 42.1, 58.9, 0.0, 0.0, 1.9], contact: [97.7, 96.6, 100.0, 0.0, 11.4, 10.2, 1.1],
-      speed: [100.0, 64.8, 100.0, 0.0, 8.7, 3.1, 2.6], prev: [92.8, 53.7, 83.9, 16.1, 6.9, 3.6, 1.8]
+      speed: [100.0, 63.8, 100.0, 0.0, 8.7, 2.6, 2.0], prev: [92.8, 53.7, 83.9, 16.1, 6.9, 3.6, 1.8]
     };
     const unit = { release: '% of 107 releases flagged before onset', contact: '% of 88 contacts flagged before onset', speed: '% of 196 overspeeds flagged before onset', prev: '% of 391 events prevented by the hold' };
     const sig = gradient(svg, 'bar-sig', [[0, '#3f5876'], [.4, '#5c7699'], [.8, '#d9765f'], [1, '#c9644d']]);
@@ -852,7 +852,7 @@
     const svg = document.getElementById('lead-svg'); if (!svg) return;
     const mono = 'Geist Mono, monospace';
     const rows = [
-      { y: 22, name: 'LIBERO-Spatial releases', sub: 'alarm before the opening command in 40 of 43 flagged', n: 44, ok: 43 },
+      { y: 22, name: 'LIBERO-Spatial releases', sub: 'flagged before onset in 43 of 44', n: 44, ok: 43 },
       { y: 150, name: 'LIBERO-Object releases', sub: 'alarm after the opening command in 58 of 63 (median 2 steps)', n: 63, ok: 37 }];
     const X0 = 0, P = 20, S = 16, PER = 20, XT = X0 + PER * P + 16;
     const R = rows.map(r => {
