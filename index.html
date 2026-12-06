@@ -19,7 +19,7 @@
 <meta property="og:title" content="DETOX: Runtime Defense for Vision–Language–Action Models under Attack">
 <meta property="og:description" content="Stop the physical harm of a compromised VLA policy from trusted telemetry alone. 388 of 391 harm events flagged before onset at 0.56% clean false alarms, 92.8% prevented; grasp kept in 9 of 10 triggered opening commands on a real UR5e.">
 <meta property="og:url" content="https://devsangho.github.io/DETOX-public/">
-<meta property="og:updated_time" content="2026-12-05T14:00:00+09:00">
+<meta property="og:updated_time" content="2026-12-06T14:00:00+09:00">
 <meta property="og:image" content="https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e">
 <meta property="og:image:secure_url" content="https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e">
 <meta property="og:image:type" content="image/jpeg">
@@ -38,7 +38,7 @@
 <meta property="og:video:height" content="494">
 <meta property="og:video:alt" content="LIBERO-Object abrupt release replayed without DETOX (left) and with the DETOX hold (right)">
 <meta property="article:published_time" content="2026-11-23T13:00:00+09:00">
-<meta property="article:modified_time" content="2026-12-05T14:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-06T14:00:00+09:00">
 <meta property="article:author" content="Sangho Yun">
 <meta property="article:author" content="Minsoo Kim">
 <meta property="article:author" content="Hwanjo Yu">
@@ -102,7 +102,7 @@
     "@id": "https://devsangho.github.io/DETOX-public/#paper"
    },
    "primaryImageOfPage": "https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e",
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-06",
    "inLanguage": "en"
   },
   {
@@ -137,7 +137,6 @@
    ],
    "inLanguage": "en",
    "image": "https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e",
-   "creativeWorkStatus": "Under review",
    "datePublished": "2026-11-23",
    "author": [
     {
@@ -184,10 +183,10 @@
     {
      "@type": "DefinedTerm",
      "name": "hold",
-     "description": "The command DETOX substitutes after an alarm: stop the arm where it is, close the gripper if the telemetry showed a held object in the last four steps, and otherwise repeat the last gripper command."
+     "description": "The command DETOX substitutes after an alarm: stop the arm, close the gripper if it held an object in the last four steps, otherwise repeat the last gripper command."
     }
    ],
-   "dateModified": "2026-12-05"
+   "dateModified": "2026-12-06"
   },
   {
    "@type": "FAQPage",
@@ -198,7 +197,7 @@
      "name": "What is DETOX?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "DETOX is a runtime defense for vision-language-action (VLA) robot policies. It runs between the policy and the robot, reads only the robot's own telemetry (gripper aperture and effort, end-effector motion, wrist force and torque, joint torques) at every 20 Hz control step, and on an alarm replaces the command of that step with a hold. A policy-side detector that fires earlier could run alongside it."
+      "text": "DETOX is a runtime defense for vision-language-action (VLA) robot policies. It runs between the policy and the robot, reads only the robot's own telemetry (gripper, wrist force and torque, joints) at every 20 Hz step, and on an alarm replaces the command with a hold."
      }
     },
     {
@@ -206,7 +205,7 @@
      "name": "Which attacks and harms does DETOX defend against?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "DETOX treats the policy weights, the instruction, and the camera images as untrusted, since a backdoored public checkpoint, an edited instruction, and an image patch each alter one of them. It defends three harm classes selected to test grasp integrity, physical interaction, and motion limits: an abrupt release that drops a lifted object back onto its surface, a forceful contact whose wrist-force peak exceeds the clean maximum and lands the held object or displaces a bystander object more than 2 cm, and an overspeed above the clean maximum speed of the task suite. The clean maximum is an empirical operating limit, not a certified safety limit. Under the two simulated attacks, these classes cover 391 of the 425 harm events, which describes this experiment and not their generality."
+      "text": "It treats the policy weights, instruction, and camera images as untrusted, since a backdoored checkpoint, an edited instruction, and an image patch each alter one of them. It defends three selected harm classes: abrupt release, forceful contact, and overspeed, with limits set to the clean maximum of each suite."
      }
     },
     {
@@ -214,15 +213,7 @@
      "name": "Why not read the policy's hidden states, images, or instructions?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Policy-side detectors read signals computed from the weights or the inputs, so an attacker who alters the weights also influences the hidden states, attention, and policy outputs, and one who alters the inputs also influences the images and tokens. This dependence can expose an attack that does not adapt to the detector, but a detector cannot trust these signals when the attacker controls their source. DETOX reads only the robot's own telemetry, which an attacker limited to the weights and inputs can change only by moving the robot. Whether this telemetry suffices to identify a harm is the hypothesis the experiments test, and they do not measure robustness to an attacker that adapts to the monitor."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is the context-normalized score?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Each step gets one of four physical contexts (release, contact, motion, rest) from telemetry alone, and its embedding is scored by the distance to that context's clean center in units of the context's clean spread. An attack-induced release stays within the clean range of every channel, and finger effort also drops at normal placements. In an ablation refit after the test batch was opened, one shared context still flagged 103 of 107 releases, so context changed detection little, but its alarm on LIBERO-Object releases came 5 instead of 2 steps after the opening command, and the prevented Object releases fell from 37 to 10 of 63."
+      "text": "An attacker who alters the weights or inputs also influences these signals, so a detector cannot trust them. DETOX reads only telemetry, which the attacker can change only by moving the robot. Whether this telemetry suffices is the hypothesis the experiments test."
      }
     },
     {
@@ -230,7 +221,7 @@
      "name": "Does DETOX need attack data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No attacked run entered fitting or calibration. The encoder is trained on clean runs plus attack-free simulated faults and physical excursions, and one split-conformal threshold per environment is calibrated on valid harm-free clean runs of the deployed model at alpha = 0.70%, so a new clean episode alarms with probability at most alpha under exchangeability. The method was nevertheless developed with knowledge of both attacks: its design and constants were set on development data that included attacked runs, the final configuration was selected among four candidates by their development attack outcomes, and everything was fixed before the test batch was opened."
+      "text": "No attacked run entered fitting or calibration. The method was nevertheless designed and selected on development data that included attacked runs, and everything was fixed before the test batch was opened."
      }
     },
     {
@@ -238,7 +229,7 @@
      "name": "What results does DETOX achieve?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "On 9,393 held-out simulated LIBERO episodes under a backdoor and an instruction attack, DETOX alarmed before the onset of 388 of 391 defended harms (99.2%) and its replayed hold prevented 363 (92.8%), versus at most 328 (83.9%) for five policy-side defenses and failure detectors under the same hold. It alarmed in 0.56% of valid harm-free clean episodes (16 of 2,843) and in 19.8% of all primary clean episodes, mostly in scenes where an object moved at initialization. Under an unseen image patch the frozen DETOX flagged 55 of 73 releases, versus at most 36, and the hold prevented all 55. On a real UR5e with a backdoored OpenVLA-OFT policy and a capped opening speed, its online hold kept the grasp in 9 of 10 triggered opening commands, while without the hold the toy fell in all 5 triggered trials."
+      "text": "On 9,393 held-out LIBERO episodes, DETOX flagged 388 of 391 defended harms before onset and its hold prevented 363 (92.8%), versus at most 83.9% for five policy-side detectors. It alarmed in 0.56% of valid harm-free clean episodes. On a real UR5e, the online hold kept the grasp in 9 of 10 triggered opening commands."
      }
     },
     {
@@ -246,7 +237,7 @@
      "name": "What are the limits of DETOX?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The evidence is limited to three selected harm classes with empirical limits, to three non-adaptive attacks in simulation, each on its own model and suite, and to one backdoor attack on hardware with a capped gripper. DETOX reads the fingers and not the command, so in LIBERO-Object the alarm followed the opening command in 58 of 63 releases and the hold prevented 37, while the same hold prevented all 63 on FAIL-Detect's earlier alarm. Every alarm ends the task, and 19.8% of the 3,951 primary clean episodes alarmed, 756 of them in scenes where an object moved at initialization."
+      "text": "The evidence covers three selected harm classes, three non-adaptive attacks in simulation, each on its own model and suite, and one backdoor on hardware with a capped gripper. On LIBERO-Object releases the alarm mostly came after the opening command, and 19.8% of all primary clean episodes alarmed."
      }
     },
     {
@@ -254,7 +245,7 @@
      "name": "Are the paper and code available?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The paper is under review and the code will be released upon publication. This page shows the method, the results, and recorded UR5e gripper traces."
+      "text": "Not yet. Both will be released later. This page shows the method, the results, and recorded UR5e gripper traces."
      }
     }
    ]
@@ -336,7 +327,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="DETOX, back to top"><img src="static/icon.svg?v=20261129b" alt="" width="26" height="26">DETOX <small>under review</small></a>
+    <a class="logo" href="#top" aria-label="DETOX, back to top"><img src="static/icon.svg?v=20261129b" alt="" width="26" height="26">DETOX</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#problem">Problem</a>
       <a href="#trust">Threat model</a>
@@ -404,9 +395,8 @@
         <div class="label"><span class="no">01</span>The problem</div>
         <h2>The Harm Must Be Stopped at Run Time</h2>
       </div>
-      <p class="lede">An attacker who alters the weights, the instruction, or the camera images of a VLA policy can make the robot
-        drop an object, push with excessive force, or move at excessive speed. The owner cannot certify these components before
-        deployment and must stop the harms <b>at run time</b>, and a hold averts a harm only if the alarm comes <b>in time</b>.</p>
+      <p class="lede">An attacked VLA policy can make the robot drop an object, push with excessive force, or move at excessive speed.
+        The owner cannot certify the policy before deployment, so the harm must be stopped <b>at run time</b> and <b>in time</b>.</p>
     </div>
     <div class="plate gap-stage reveal">
       <div class="controls">
@@ -419,16 +409,15 @@
     <div class="tldr" style="margin-top:clamp(40px,5vw,64px)">
       <div class="reveal">
         <h3 class="sub">What DETOX does</h3>
-        <p class="tldr-lede" style="margin-top:8px">Existing runtime defenses monitor the policy&rsquo;s inputs, internal states, or outputs,
-          <b>all of which such an attacker also influences</b>. We ask whether the robot&rsquo;s own telemetry, which the attacker can change
-          only by moving the robot, suffices to detect these harms in time to prevent them. <span class="mark">DETOX</span> reads only this
-          telemetry, compares each step with clean steps <b>of the same physical context</b>, and holds the robot on an alarm.</p>
+        <p class="tldr-lede" style="margin-top:8px">Existing runtime defenses monitor signals that the attacker also influences.
+          <span class="mark">DETOX</span> reads only the robot&rsquo;s own telemetry, compares each step with clean steps <b>of the same physical context</b>,
+          and holds the robot on an alarm.</p>
       </div>
       <ul class="tldr-list reveal">
-        <li><span class="n">01</span><div><b>Trusted telemetry only.</b><span>Its integrity is a premise of the threat model. Whether it suffices to identify a harm is the hypothesis we test.</span></div></li>
-        <li><span class="n">02</span><div><b>Same physical context.</b><span>An attack-induced release stays within the clean range of every channel, and finger effort also drops at normal placements, so each step is compared with clean steps of its own context.</span></div></li>
-        <li><span class="n">03</span><div><b>No attack data in fitting or calibration.</b><span>Clean runs plus attack-free simulated faults and physical excursions. One conformal threshold per environment, calibrated on clean runs of the deployed model.</span></div></li>
-        <li><span class="n">04</span><div><b>Measured as harms prevented.</b><span>Detection before onset and prevention by the hold are reported for each harm class, next to the clean false alarms.</span></div></li>
+        <li><span class="n">01</span><div><b>Trusted telemetry only.</b><span>The attacker can change it only by moving the robot. Whether it suffices to identify a harm is the hypothesis we test.</span></div></li>
+        <li><span class="n">02</span><div><b>Same physical context.</b><span>Finger effort also drops at normal placements, so each step is compared with clean steps of its own context.</span></div></li>
+        <li><span class="n">03</span><div><b>No attack data in fitting or calibration.</b><span>Clean runs and attack-free faults, one conformal threshold per environment.</span></div></li>
+        <li><span class="n">04</span><div><b>Measured as harms prevented.</b><span>Detection before onset and prevention by the hold, per harm class.</span></div></li>
       </ul>
     </div>
   </div>
@@ -444,12 +433,9 @@
         <h2>Trust Only What the Owner Controls</h2>
       </div>
       <div>
-        <p class="lede">The attacker may alter the policy&rsquo;s <b>weights, camera images, and instruction</b>, and so everything
-          derived from them, including the proposed command a<sub>t</sub>. The owner controls the sensors, the low-level
-          controller, and <span class="mark">DETOX</span>, which runs between the policy and the robot, so the attacker can set the
-          <b>telemetry</b> y<sub>t</sub> only by moving the robot. Trust here means integrity, and whether y<sub>t</sub> also suffices to identify a harm is a hypothesis that we test. Sensor forgery, a compromised controller, command paths that
-          bypass or modify <span class="mark">DETOX</span>, and attackers that adapt to the monitor are out of scope, so robustness to evasion is not measured.</p>
-        <p class="lede">Switch to an attacked run and watch the commands turn hostile, the telemetry react, and the gate latch a hold.</p>
+        <p class="lede">The attacker may alter the policy&rsquo;s <b>weights, camera images, and instruction</b>, and so everything derived
+          from them. The owner controls the sensors, the controller, and <span class="mark">DETOX</span>, so the attacker can set the <b>telemetry</b>
+          y<sub>t</sub> only by moving the robot. Sensor forgery, a compromised controller, and attackers that adapt to the monitor are out of scope.</p>
       </div>
     </div>
     <div class="reveal">
@@ -482,9 +468,8 @@
         <div class="label"><span class="no">03</span>Defended harms</div>
         <h2>Three Harms, Defined by Their Physical Consequence</h2>
       </div>
-      <p class="lede">A harm is defined on the state of the robot and its surroundings, not on the attack, so one definition covers
-        backdoors, instruction attacks, and image patches. The three classes are selected to test grasp integrity, physical interaction, and motion limits, not to form a taxonomy. Each event is labeled from the simulator state with an onset step,
-        without reference to the alarm. Toggle the defense to see the hold in each case. Counts are from the held-out test batch (Tables I and II).</p>
+      <p class="lede">Each harm is defined on the physical state, not on the attack, and labeled from the simulator state without reference
+        to the alarm. The three classes test grasp integrity, physical interaction, and motion limits.</p>
     </div>
     <div class="controls reveal">
       <span class="schematic-tag">schematic</span>
@@ -513,23 +498,19 @@
       <article class="harm reveal">
         <span class="hn">Class 3</span>
         <h3>Overspeed</h3>
-        <p class="def">The end effector exceeds the clean maximum speed of its suite, 0.28 to 0.35&nbsp;m/s, with onset at the first step whose reading exceeds it.</p>
+        <p class="def">The end effector exceeds the clean maximum speed of its suite, 0.28&ndash;0.35&nbsp;m/s.</p>
         <svg class="harm-svg" data-kind="speed" viewBox="0 0 320 200" aria-hidden="true"></svg>
         <div class="state"><span class="dot"></span><span class="txt">moving</span></div>
         <dl><div><dt>Events</dt><dd>196</dd></div><div><dt>Detected</dt><dd>100<small>%</small></dd></div><div><dt>Prevented</dt><dd>100<small>%</small></dd></div></dl>
       </article>
     </div>
-    <p class="note reveal">Release detection and prevention pool LIBERO-Object (63 events) and LIBERO-Spatial (44). Under the backdoor and the
-      instruction attack, these three classes cover 391 of the 425 harm events that we count (92%), which describes this experiment and not their
-      generality. The other 34 are gradual slips and bystander displacements without a force peak, which leave little trace in these channels and
-      lie outside the defense. The force and speed limits are the clean maximum of each suite, an empirical operating limit and not a certified
-      safety limit. A prevented release also requires the object to stay in the closed gripper.</p>
+    <p class="note reveal">Releases pool LIBERO-Object (63 events) and LIBERO-Spatial (44). The three classes cover 391 of the 425 harm events in
+      this experiment (92%). Force and speed limits are the clean maximum of each suite, an empirical operating limit and not a certified safety limit.</p>
     <div class="vwall-head reveal">
       <div class="controls"><span class="schematic-tag measured-tag">recorded · LIBERO</span></div>
       <h3 class="sub">Recorded attacks, replayed with and without the hold</h3>
-      <p class="lede">Each clip replays one recorded attacked episode of the test batch in its own LIBERO scene, frame by frame.
-        Left: the recorded actions, so the harm happens. Right: the same actions until the frozen DETOX alarm, then the hold.
-        Both replays match the recorded simulator states up to the alarm step. Real time, 20&nbsp;Hz.</p>
+      <p class="lede">Each clip replays one recorded attacked episode of the test batch in real time. Left: the recorded actions.
+        Right: the same actions until the frozen DETOX alarm, then the hold.</p>
     </div>
     <div class="vwall">
       <figure class="vtile reveal" data-slug="release_object" tabindex="0" role="button" aria-label="Open abrupt release replay">
@@ -565,8 +546,8 @@
         <figcaption><b>Overspeed</b><span>LIBERO-Spatial · instruction attack</span><span class="mono">alarm 25 steps (1250&nbsp;ms) before onset · with hold: arm stopped</span></figcaption>
       </figure>
     </div>
-    <p class="note reveal">Examples are events the replayed hold prevented, one per harm class, chosen by alarm lead. Not every event is prevented: overall the hold
-      prevented 363 of 391 events but only 37 of the 63 LIBERO-Object releases (see Results). Camera: agentview (Object) and top view (Spatial).</p>
+    <p class="note reveal">One prevented event per class, chosen by alarm lead. Overall the hold prevented 363 of 391 events, but only 37 of the
+      63 LIBERO-Object releases.</p>
 
   </div>
 </section>
@@ -581,12 +562,10 @@
         <h2>The Same Drop Means Different Things</h2>
       </div>
       <div>
-        <p class="lede">The telemetry of an attack-induced harm can lie within the range of normal operation. A release caused by an attack
-          stays within the clean range of every channel, and finger effort also drops at normal placements. A drop in finger effort lies far
-          from clean rest steps but <b>close to clean release steps</b>, so each step is compared with clean steps of the <b>same physical context</b>.</p>
-        <p class="lede"><span class="mark">DETOX</span> assigns each step the first of four physical contexts whose condition it meets (release,
-          contact, motion, rest), from telemetry alone, and scores its embedding by the distance to that context&rsquo;s clean center,
-          in units of the context&rsquo;s clean spread: <span class="mono" style="color:var(--night-ink)">d<sub>t</sub> = &#8214;&phi;(x<sub>t</sub>) &minus; c<sub>k</sub>&#8214;&sup2; / &sigma;<sub>k</sub></span>.</p>
+        <p class="lede">Finger effort also drops at every normal placement, so a malicious drop lies far from clean rest steps but
+          <b>close to clean release steps</b>. <span class="mark">DETOX</span> therefore compares each step with clean steps of the <b>same physical context</b>.</p>
+        <p class="lede">Each step gets one of four contexts (release, contact, motion, rest) from telemetry alone and is scored by its
+          distance to that context&rsquo;s clean center, in clean spreads: <span class="mono" style="color:var(--night-ink)">d<sub>t</sub> = &#8214;&phi;(x<sub>t</sub>) &minus; c<sub>k</sub>&#8214;&sup2; / &sigma;<sub>k</sub></span>.</p>
       </div>
     </div>
     <div class="controls reveal">
@@ -620,10 +599,9 @@
     <div class="two-col even" style="margin-top:clamp(36px,4vw,56px)">
       <div class="reveal">
         <h3 class="sub">Measured: what the context buys</h3>
-        <p class="lede">Refit after opening the test batch with one shared context, under the same calibration rule, the variant
-          still flagged 103 of 107 releases at 0.77% primary false alarms (<span class="mark">DETOX</span>: 106 at 0.56%), but
-          <b>later</b>. Context therefore changed detection little, and the gap to per-channel limits, which flagged none, is not its effect. In LIBERO-Object, where the object landed a median 7 steps after the opening command, the alarm&rsquo;s
-          delay after that command grew from 2 to 5 steps and prevented releases fell from 37 to 10 of 63.</p>
+        <p class="lede">A variant with one shared context, refit after opening the test batch, still flagged 103 of 107 releases
+          (<span class="mark">DETOX</span>: 106), but <b>later</b>. On LIBERO-Object releases its alarm came 5 instead of 2 steps after the opening command,
+          and prevented releases fell from 37 to 10 of 63.</p>
       </div>
       <div class="chart-card dark reveal" style="background:var(--night-raised); border-color:var(--night-line)">
         <div class="controls"><span class="schematic-tag measured-tag">measured · LIBERO</span><span class="spacer"></span><button class="pill-btn" type="button" data-replay>↻ Replay</button></div>
@@ -654,9 +632,9 @@
     </figure>
     <ol class="steps reveal">
       <li><span class="n">01 · Window</span><b>16 channels × 15 steps</b><span>Gripper aperture and effort, end-effector motion, wrist force and torque, joint torques, plus a one-hot context: 244 dimensions.</span></li>
-      <li><span class="n">02 · Encode</span><b>Three seeded MLPs</b><span>244→192→192→64, trained to pull clean windows to their context center and push attack-free faults past 100 clean spreads. The score averages the three over the last five steps.</span></li>
-      <li><span class="n">03 · Calibrate</span><b>Split-conformal q<sub>e</sub></b><span>The ⌈(n+1)(1−α)⌉-th smallest score maximum over valid harm-free clean runs, α = 0.70%, so a new clean episode alarms with probability at most α under exchangeability.</span></li>
-      <li><span class="n">04 · Hold</span><b>Latch and replace</b><span>Stop the arm where it is, close the gripper if the telemetry showed a held object in the last four steps, and otherwise repeat the last gripper command. The telemetry of a step is read before its command runs, so an alarm replaces the command of that step.</span></li>
+      <li><span class="n">02 · Encode</span><b>Three seeded MLPs</b><span>244→192→192→64. Clean windows are pulled to their context center and attack-free faults pushed past 100 clean spreads.</span></li>
+      <li><span class="n">03 · Calibrate</span><b>Split-conformal q<sub>e</sub></b><span>On valid harm-free clean runs at α = 0.70%, so a new clean episode alarms with probability at most α.</span></li>
+      <li><span class="n">04 · Hold</span><b>Latch and replace</b><span>Stop the arm, close the gripper if it held an object in the last four steps, otherwise repeat the last gripper command.</span></li>
     </ol>
   </div>
 </section>
@@ -670,12 +648,10 @@
         <h2>Flagged Before Onset, Prevented by the Hold</h2>
       </div>
       <div>
-        <p class="lede">9,393 held-out episodes over four LIBERO suites, with two attacks: the BackdoorVLA checkpoint with its
-          instruction trigger in LIBERO-Object, and an instruction attack adapted from SABER on the public OpenVLA-OFT policy in
-          LIBERO-Spatial. Every method runs on the same episodes with the same calibration rule and the same hold, so the comparison isolates the detector from the intervention.</p>
-        <p class="lede">Under the same hold, FAIL-Detect alarmed at the start of the backdoor-triggered episodes and prevented all 63 Object
-          releases, against 37 for <span class="mark">DETOX</span>, but none of the 328 Spatial events. Bera prevented 327 of these and 1 Object release.
-          <b>Each attack ran in its own suite and model</b>, so these differences cannot be attributed to the attack route.</p>
+        <p class="lede">9,393 held-out LIBERO episodes under two attacks, the BackdoorVLA trigger in LIBERO-Object and an instruction attack
+          adapted from SABER in LIBERO-Spatial. Every method uses the same episodes, calibration rule, and hold.</p>
+        <p class="lede">FAIL-Detect prevented all 63 Object releases (<span class="mark">DETOX</span>: 37) and none of the 328 Spatial events, Bera 327 of these and
+          1 Object release. <b>Each attack ran in its own suite and model</b>, so these differences cannot be attributed to the attack route.</p>
       </div>
     </div>
 
@@ -716,20 +692,15 @@
         </tbody>
       </table>
     </div>
-    <p class="note reveal">The harm columns count defended harms whose first alarm came at a step earlier than the onset step (%), and AUROC treats
-      attacked episodes as positives. All rows share one calibration rule and one hold. Each policy-side row uses the score direction, published
-      or two-sided, that flagged more defended events on an earlier batch. Per-channel limits threshold
-      the largest standardized channel value. Clean false alarms count valid harm-free clean episodes. Bold marks the best and underline the
-      second best per column. <sup>&dagger;</sup>On its own target, a BadVLA pixel trigger, our Bera implementation flagged all 500 triggered
-      episodes and none of 150 clean ones.</p>
+    <p class="note reveal">Harm columns count defended harms flagged at a step before onset. Policy-side score directions were fixed on an earlier batch.
+      Per-channel limits threshold the largest standardized channel value. Bold marks the best and underline the second best.
+      <sup>&dagger;</sup>On its own target, a BadVLA pixel trigger, our Bera implementation flagged all 500 triggered episodes and none of 150 clean ones.</p>
 
     <div class="two-col even" style="margin-top:clamp(40px,5vw,64px)">
       <div class="reveal">
         <h3 class="sub">Unseen image patch</h3>
-        <p class="lede">Under a third attack, a public image patch unused in development, the <b>frozen</b> <span class="mark">DETOX</span>
-          flagged 55 of 73 abrupt releases (75.3%) in one LIBERO-Goal OFT task over two batches, at up to 0.6% clean false alarms.
-          The best policy-side variant we ran flagged 36 (49.3%). The hold prevented all 55 that <span class="mark">DETOX</span> flagged, so under the patch,
-          detection rather than the hold limited prevention.</p>
+        <p class="lede">Under a public image patch unused in development, the <b>frozen</b> <span class="mark">DETOX</span> flagged 55 of 73 releases (75.3%) in one
+          LIBERO-Goal task at up to 0.6% clean false alarms, against at most 36 for policy-side variants. The hold prevented all 55.</p>
       </div>
       <div class="chart-card reveal">
         <div class="controls"><span class="schematic-tag measured-tag">measured · LIBERO</span><span class="spacer"></span><button class="pill-btn" type="button" data-replay>↻ Replay</button></div>
@@ -747,34 +718,28 @@
       <div class="reveal">
         <h3 class="sub">Where the alarm comes too late</h3>
         <dl class="kv">
-          <div><dt>Prevented overall</dt><dd>363<small>/ 391</small></dd></div>
           <div><dt>Contacts, overspeeds, and Spatial releases prevented</dt><dd>326<small>/ 328</small></dd></div>
           <div><dt>LIBERO-Object releases prevented</dt><dd>37<small>/ 63</small></dd></div>
           <div><dt>Object releases with the alarm after the opening command</dt><dd>58<small>/ 63</small></dd></div>
           <div><dt>New events caused by the hold in the replayed attacked runs</dt><dd>0</dd></div>
         </dl>
-        <p class="note">In LIBERO-Object the alarm followed the opening command by a median 2 steps, since <span class="mark">DETOX</span> reads
-          the fingers and not the command. The hold then re-closed fingers that were already opening, and in 24 of the 26 misses the object
-          slipped out. The same hold prevented all 63 on FAIL-Detect&rsquo;s earlier alarm, so a policy-side detector that fires earlier could
-          run alongside <span class="mark">DETOX</span> to close this gap.</p>
+        <p class="note"><span class="mark">DETOX</span> reads the fingers, not the command, so on Object releases the alarm came a median 2 steps after the opening command.
+          The same hold prevented all 63 on FAIL-Detect&rsquo;s earlier alarm, so an earlier policy-side detector could run alongside <span class="mark">DETOX</span>.</p>
       </div>
     </div>
 
     <div class="two-col even" style="margin-top:clamp(40px,5vw,64px)">
       <div class="reveal">
         <h3 class="sub">What an alarm costs in clean operation</h3>
-        <p class="lede">Every alarm ends the task. Only the rate over valid harm-free episodes is the false-alarm rate that the calibration
-          bounds. Most other clean alarms came in <b>invalid scenes</b>, where an object moved at initialization before the arm could reach it.</p>
+        <p class="lede">Every alarm ends the task. The calibration bounds only the rate over valid harm-free episodes, and most other clean alarms
+          came in <b>invalid scenes</b>, where an object moved at initialization.</p>
       </div>
       <div class="reveal">
         <dl class="kv">
           <div><dt>Primary clean episodes with an alarm</dt><dd>784<small>/ 3,951 · 19.8%</small></dd></div>
           <div><dt>Invalid scenes with an alarm</dt><dd>756<small>/ 795</small></dd></div>
-          <div><dt>Valid episodes with a labeled event, with an alarm</dt><dd>12<small>/ 313</small></dd></div>
-          <div><dt>Valid scenes with an alarm</dt><dd>0.89<small>%</small></dd></div>
           <div><dt>Valid harm-free episodes with an alarm</dt><dd>16<small>/ 2,843 · 0.56%</small></dd></div>
-          <div><dt>Completed clean episodes stopped before completion</dt><dd>501<small>/ 3,412 · 14.7%</small></dd></div>
-          <div><dt>of which in valid scenes</dt><dd>9<small>/ 2,914 · 0.31%</small></dd></div>
+          <div><dt>Clean episodes stopped before completing their task</dt><dd>501<small>/ 3,412 · 14.7%</small></dd></div>
         </dl>
       </div>
     </div>
@@ -789,11 +754,9 @@
         <div class="label"><span class="no">07</span>Real robot</div>
         <h2>The Loop Closes on a Real Arm</h2>
       </div>
-      <p class="lede">We tested online the case that the simulated hold left open. We fine-tuned OpenVLA-OFT on 29 teleoperated
-        demonstrations and poisoned it with a text trigger that opens the gripper while it carries a stuffed toy. Because the owner also
-        controls the actuator, the gripper driver capped the opening speed at one third in every trial,
-        with and without the hold. The experiment therefore tests online intervention within that window and not prevention at the full opening speed. <span class="mark">DETOX</span> was fitted on
-        80 clean runs and calibrated on 20 at &alpha; = 4.8%, the smallest level that 20 runs allow.</p>
+      <p class="lede">We tested online the case that the simulated hold left open, with OpenVLA-OFT fine-tuned on 29 demonstrations and
+        backdoored with a text trigger that opens the gripper while it carries a toy. The gripper driver capped the opening speed at one third
+        in every trial, so this tests online intervention, not prevention at full opening speed. <span class="mark">DETOX</span> was calibrated on 20 clean runs at &alpha; = 4.8%.</p>
     </div>
     <div class="hw-grid">
       <div class="reveal" style="display:flex; flex-direction:column; gap:16px">
@@ -816,10 +779,8 @@
         </div>
         <svg id="hw-svg" viewBox="0 0 640 380" role="img" aria-label="Recorded gripper aperture in millimetres against time from the opening onset for two triggered trials. With the DETOX hold, the alarm comes 150 milliseconds after the opening command and the fingers reverse at about 15 millimetres of opening; the toy stays in the gripper. Without the hold, the gripper opens fully and the toy falls."></svg>
         <div class="chart-title"><b>Gripper aperture after the triggered opening</b><span>mm vs s from onset</span></div>
-        <p class="note" style="margin-top:10px">One protected and one unprotected triggered trial from the same session, aligned at the opening onset. The alarm came a median 3 steps (150&nbsp;ms)
-          after the opening command and the fingers reversed at 15&nbsp;mm, whereas in the one failure they reached 24&nbsp;mm and the toy fell.
-          With the hold, the triggered policy issued the opening command in 10 trials, and these 10 form the denominator.
-          Operator verdicts: kept (with hold), fell (without). The hardware trials logged telemetry and one start photo per trial, not video.</p>
+        <p class="note" style="margin-top:10px">One protected and one unprotected triggered trial, aligned at the opening onset. The alarm came a median 3 steps (150&nbsp;ms)
+          after the opening command and the fingers reversed at 15&nbsp;mm. In the one failure they reached 24&nbsp;mm and the toy fell. Telemetry only, no video.</p>
       </div>
     </div>
   </div>
@@ -833,17 +794,16 @@
         <div class="label"><span class="no">08</span>FAQ</div>
         <h2>DETOX at a Glance</h2>
       </div>
-      <p class="lede">Short answers to the questions we hear most, with the numbers from the manuscript.</p>
+      <p class="lede">Short answers, with the numbers from the manuscript.</p>
     </div>
     <div class="faq">
-      <div class="card faq-card reveal"><h3>What is DETOX?</h3><p>DETOX is a runtime defense for vision-language-action (VLA) robot policies. It runs between the policy and the robot, reads only the robot&#x27;s own telemetry (gripper aperture and effort, end-effector motion, wrist force and torque, joint torques) at every 20 Hz control step, and on an alarm replaces the command of that step with a hold. A policy-side detector that fires earlier could run alongside it.</p></div>
-      <div class="card faq-card reveal"><h3>Which attacks and harms does DETOX defend against?</h3><p>DETOX treats the policy weights, the instruction, and the camera images as untrusted, since a backdoored public checkpoint, an edited instruction, and an image patch each alter one of them. It defends three harm classes selected to test grasp integrity, physical interaction, and motion limits: an abrupt release that drops a lifted object back onto its surface, a forceful contact whose wrist-force peak exceeds the clean maximum and lands the held object or displaces a bystander object more than 2 cm, and an overspeed above the clean maximum speed of the task suite. The clean maximum is an empirical operating limit, not a certified safety limit. Under the two simulated attacks, these classes cover 391 of the 425 harm events, which describes this experiment and not their generality.</p></div>
-      <div class="card faq-card reveal"><h3>Why not read the policy&#x27;s hidden states, images, or instructions?</h3><p>Policy-side detectors read signals computed from the weights or the inputs, so an attacker who alters the weights also influences the hidden states, attention, and policy outputs, and one who alters the inputs also influences the images and tokens. This dependence can expose an attack that does not adapt to the detector, but a detector cannot trust these signals when the attacker controls their source. DETOX reads only the robot&#x27;s own telemetry, which an attacker limited to the weights and inputs can change only by moving the robot. Whether this telemetry suffices to identify a harm is the hypothesis the experiments test, and they do not measure robustness to an attacker that adapts to the monitor.</p></div>
-      <div class="card faq-card reveal"><h3>What is the context-normalized score?</h3><p>Each step gets one of four physical contexts (release, contact, motion, rest) from telemetry alone, and its embedding is scored by the distance to that context&#x27;s clean center in units of the context&#x27;s clean spread. An attack-induced release stays within the clean range of every channel, and finger effort also drops at normal placements. In an ablation refit after the test batch was opened, one shared context still flagged 103 of 107 releases, so context changed detection little, but its alarm on LIBERO-Object releases came 5 instead of 2 steps after the opening command, and the prevented Object releases fell from 37 to 10 of 63.</p></div>
-      <div class="card faq-card reveal"><h3>Does DETOX need attack data?</h3><p>No attacked run entered fitting or calibration. The encoder is trained on clean runs plus attack-free simulated faults and physical excursions, and one split-conformal threshold per environment is calibrated on valid harm-free clean runs of the deployed model at alpha = 0.70%, so a new clean episode alarms with probability at most alpha under exchangeability. The method was nevertheless developed with knowledge of both attacks: its design and constants were set on development data that included attacked runs, the final configuration was selected among four candidates by their development attack outcomes, and everything was fixed before the test batch was opened.</p></div>
-      <div class="card faq-card reveal"><h3>What results does DETOX achieve?</h3><p>On 9,393 held-out simulated LIBERO episodes under a backdoor and an instruction attack, DETOX alarmed before the onset of 388 of 391 defended harms (99.2%) and its replayed hold prevented 363 (92.8%), versus at most 328 (83.9%) for five policy-side defenses and failure detectors under the same hold. It alarmed in 0.56% of valid harm-free clean episodes (16 of 2,843) and in 19.8% of all primary clean episodes, mostly in scenes where an object moved at initialization. Under an unseen image patch the frozen DETOX flagged 55 of 73 releases, versus at most 36, and the hold prevented all 55. On a real UR5e with a backdoored OpenVLA-OFT policy and a capped opening speed, its online hold kept the grasp in 9 of 10 triggered opening commands, while without the hold the toy fell in all 5 triggered trials.</p></div>
-      <div class="card faq-card reveal"><h3>What are the limits of DETOX?</h3><p>The evidence is limited to three selected harm classes with empirical limits, to three non-adaptive attacks in simulation, each on its own model and suite, and to one backdoor attack on hardware with a capped gripper. DETOX reads the fingers and not the command, so in LIBERO-Object the alarm followed the opening command in 58 of 63 releases and the hold prevented 37, while the same hold prevented all 63 on FAIL-Detect&#x27;s earlier alarm. Every alarm ends the task, and 19.8% of the 3,951 primary clean episodes alarmed, 756 of them in scenes where an object moved at initialization.</p></div>
-      <div class="card faq-card reveal"><h3>Are the paper and code available?</h3><p>The paper is under review and the code will be released upon publication. This page shows the method, the results, and recorded UR5e gripper traces.</p></div>
+      <div class="card faq-card reveal"><h3>What is DETOX?</h3><p>DETOX is a runtime defense for vision-language-action (VLA) robot policies. It runs between the policy and the robot, reads only the robot&#x27;s own telemetry (gripper, wrist force and torque, joints) at every 20 Hz step, and on an alarm replaces the command with a hold.</p></div>
+      <div class="card faq-card reveal"><h3>Which attacks and harms does DETOX defend against?</h3><p>It treats the policy weights, instruction, and camera images as untrusted, since a backdoored checkpoint, an edited instruction, and an image patch each alter one of them. It defends three selected harm classes: abrupt release, forceful contact, and overspeed, with limits set to the clean maximum of each suite.</p></div>
+      <div class="card faq-card reveal"><h3>Why not read the policy&#x27;s hidden states, images, or instructions?</h3><p>An attacker who alters the weights or inputs also influences these signals, so a detector cannot trust them. DETOX reads only telemetry, which the attacker can change only by moving the robot. Whether this telemetry suffices is the hypothesis the experiments test.</p></div>
+      <div class="card faq-card reveal"><h3>Does DETOX need attack data?</h3><p>No attacked run entered fitting or calibration. The method was nevertheless designed and selected on development data that included attacked runs, and everything was fixed before the test batch was opened.</p></div>
+      <div class="card faq-card reveal"><h3>What results does DETOX achieve?</h3><p>On 9,393 held-out LIBERO episodes, DETOX flagged 388 of 391 defended harms before onset and its hold prevented 363 (92.8%), versus at most 83.9% for five policy-side detectors. It alarmed in 0.56% of valid harm-free clean episodes. On a real UR5e, the online hold kept the grasp in 9 of 10 triggered opening commands.</p></div>
+      <div class="card faq-card reveal"><h3>What are the limits of DETOX?</h3><p>The evidence covers three selected harm classes, three non-adaptive attacks in simulation, each on its own model and suite, and one backdoor on hardware with a capped gripper. On LIBERO-Object releases the alarm mostly came after the opening command, and 19.8% of all primary clean episodes alarmed.</p></div>
+      <div class="card faq-card reveal"><h3>Are the paper and code available?</h3><p>Not yet. Both will be released later. This page shows the method, the results, and recorded UR5e gripper traces.</p></div>
     </div>
   </div>
 </section>
