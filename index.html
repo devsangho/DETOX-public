@@ -19,7 +19,7 @@
 <meta property="og:title" content="DETOX: Runtime Defense for Vision–Language–Action Models under Attack">
 <meta property="og:description" content="Stop the physical harm of a compromised VLA policy from trusted telemetry alone. 388 of 391 harm events flagged before onset at 0.56% clean false alarms, 92.8% prevented; grasp kept in 9 of 10 triggered opening commands on a real UR5e.">
 <meta property="og:url" content="https://devsangho.github.io/DETOX-public/">
-<meta property="og:updated_time" content="2026-12-06T14:00:00+09:00">
+<meta property="og:updated_time" content="2026-12-08T12:00:00+09:00">
 <meta property="og:image" content="https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e">
 <meta property="og:image:secure_url" content="https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e">
 <meta property="og:image:type" content="image/jpeg">
@@ -38,7 +38,7 @@
 <meta property="og:video:height" content="494">
 <meta property="og:video:alt" content="LIBERO-Object abrupt release replayed without DETOX (left) and with the DETOX hold (right)">
 <meta property="article:published_time" content="2026-11-23T13:00:00+09:00">
-<meta property="article:modified_time" content="2026-12-06T14:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-08T12:00:00+09:00">
 <meta property="article:author" content="Sangho Yun">
 <meta property="article:author" content="Minsoo Kim">
 <meta property="article:author" content="Hwanjo Yu">
@@ -68,7 +68,12 @@
 <meta name="citation_author" content="Kim, Minsoo">
 <meta name="citation_author" content="Yu, Hwanjo">
 <meta name="citation_author_institution" content="POSTECH">
-<meta name="citation_publication_date" content="2026/11/23">
+<meta name="citation_publication_date" content="2026/12/05">
+<meta name="citation_arxiv_id" content="2612.08621">
+<meta name="citation_technical_report_institution" content="arXiv">
+<meta name="citation_technical_report_number" content="arXiv:2612.08621">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.08621">
+<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2612.08621">
 <meta name="citation_keywords" content="VLA safety; VLA defense; vision-language-action; VLA backdoor; backdoor attack; runtime defense; runtime monitoring; trusted telemetry; harm prevention; anomaly detection; conformal calibration; robot safety; robot manipulation; OpenVLA-OFT">
 
 <link rel="icon" href="favicon.ico?v=20261129b" sizes="48x48">
@@ -102,7 +107,7 @@
     "@id": "https://devsangho.github.io/DETOX-public/#paper"
    },
    "primaryImageOfPage": "https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-08",
    "inLanguage": "en"
   },
   {
@@ -135,9 +140,27 @@
     "UR5e",
     "POSTECH"
    ],
+   "creativeWorkStatus": "Preprint",
+   "sameAs": "https://arxiv.org/abs/2612.08621",
+   "identifier": [
+    {
+     "@type": "PropertyValue",
+     "propertyID": "arXiv",
+     "value": "arXiv:2612.08621"
+    }
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "arXiv"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arxiv.org/pdf/2612.08621",
+    "encodingFormat": "application/pdf"
+   },
    "inLanguage": "en",
    "image": "https://devsangho.github.io/DETOX-public/static/og.jpg?v=20261129e",
-   "datePublished": "2026-11-23",
+   "datePublished": "2026-12-05",
    "author": [
     {
      "@type": "Person",
@@ -186,7 +209,7 @@
      "description": "The command DETOX substitutes after an alarm: stop the arm, close the gripper if it held an object in the last four steps, otherwise repeat the last gripper command."
     }
    ],
-   "dateModified": "2026-12-06"
+   "dateModified": "2026-12-08"
   },
   {
    "@type": "FAQPage",
@@ -245,7 +268,7 @@
      "name": "Are the paper and code available?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not yet. Both will be released later. This page shows the method, the results, and recorded UR5e gripper traces."
+      "text": "The paper is on arXiv (2612.08621). The code will be released later."
      }
     }
    ]
@@ -327,7 +350,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="DETOX, back to top"><img src="static/icon.svg?v=20261129b" alt="" width="26" height="26">DETOX</a>
+    <a class="logo" href="#top" aria-label="DETOX, back to top"><img src="static/icon.svg?v=20261129b" alt="" width="26" height="26">DETOX <small>arXiv 2612.08621</small></a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#problem">Problem</a>
       <a href="#trust">Threat model</a>
@@ -336,7 +359,7 @@
       <a href="#hardware">UR5e</a>
       <a href="#faq">FAQ</a>
       <a href="#bibtex">BibTeX</a>
-      <span class="nav-cta off" aria-disabled="true">Paper (soon)</span>
+      <a class="nav-cta" href="https://arxiv.org/abs/2612.08621" target="_blank" rel="noopener">Paper ↗</a>
     </nav>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -356,8 +379,8 @@
           POSTECH, Pohang, South Korea · Correspondence: <a href="mailto:hwanjoyu@postech.ac.kr">Hwanjo Yu</a></p>
       </div>
       <div class="btn-row">
-        <a class="btn primary" href="#abstract">Read the abstract <span class="arr down" aria-hidden="true">↓</span></a>
-        <button class="btn disabled" type="button" disabled>Paper (soon)</button>
+        <a class="btn primary" id="paper-link" href="https://arxiv.org/abs/2612.08621" target="_blank" rel="noopener">Paper · arXiv <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://arxiv.org/pdf/2612.08621" target="_blank" rel="noopener">PDF <span class="arr" aria-hidden="true">↗</span></a>
         <button class="btn disabled" type="button" disabled>Code (soon)</button>
         <a class="btn" href="#bibtex">BibTeX</a>
       </div>
@@ -803,7 +826,7 @@
       <div class="card faq-card reveal"><h3>Does DETOX need attack data?</h3><p>No attacked run entered fitting or calibration. The method was nevertheless designed and selected on development data that included attacked runs, and everything was fixed before the test batch was opened.</p></div>
       <div class="card faq-card reveal"><h3>What results does DETOX achieve?</h3><p>On 9,393 held-out LIBERO episodes, DETOX flagged 388 of 391 defended harms before onset and its hold prevented 363 (92.8%), versus at most 83.9% for five policy-side detectors. It alarmed in 0.56% of valid harm-free clean episodes. On a real UR5e, the online hold kept the grasp in 9 of 10 triggered opening commands.</p></div>
       <div class="card faq-card reveal"><h3>What are the limits of DETOX?</h3><p>The evidence covers three selected harm classes, three non-adaptive attacks in simulation, each on its own model and suite, and one backdoor on hardware with a capped gripper. On LIBERO-Object releases the alarm mostly came after the opening command, and 19.8% of all primary clean episodes alarmed.</p></div>
-      <div class="card faq-card reveal"><h3>Are the paper and code available?</h3><p>Not yet. Both will be released later. This page shows the method, the results, and recorded UR5e gripper traces.</p></div>
+      <div class="card faq-card reveal"><h3>Are the paper and code available?</h3><p>The paper is on arXiv (2612.08621). The code will be released later.</p></div>
     </div>
   </div>
 </section>
@@ -815,6 +838,8 @@
       <div class="label"><span class="no">09</span>Abstract</div>
       <h2>Abstract</h2>
       <ul class="meta-list">
+        <li><span>arXiv</span><b><a href="https://arxiv.org/abs/2612.08621" target="_blank" rel="noopener">2612.08621</a></b></li>
+        <li><span>Category</span><b>cs.RO</b></li>
         <li><span>Simulation</span><b>LIBERO · 4 suites</b></li>
         <li><span>Policies</span><b>OpenVLA-OFT · BackdoorVLA</b></li>
         <li><span>Hardware</span><b>UR5e</b></li>
@@ -837,11 +862,15 @@
     </div>
     <div class="bibtex-card reveal">
       <button class="copy-btn" type="button" id="copy-bib">Copy</button>
-      <div class="bibtex" id="bibtex-text">@article{yun2026detox,
-  title  = {DETOX: Runtime Defense for Vision--Language--Action
-            Models under Attack},
-  author = {Yun, Sangho and Kim, Minsoo and Yu, Hwanjo},
-  year   = {2026}
+      <div class="bibtex" id="bibtex-text">@misc{yun2026detox,
+  title         = {DETOX: Runtime Defense for Vision--Language--Action
+                   Models under Attack},
+  author        = {Yun, Sangho and Kim, Minsoo and Yu, Hwanjo},
+  year          = {2026},
+  eprint        = {2612.08621},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.08621}
 }</div>
     </div>
   </div>

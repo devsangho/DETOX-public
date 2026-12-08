@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use DETOX, please cite it as below."
+message: "If you use DETOX, please cite the arXiv paper."
 title: "DETOX: Runtime Defense for Vision-Language-Action Models under Attack"
 type: article
 authors:
@@ -12,8 +12,12 @@ authors:
   - family-names: Yu
     given-names: Hwanjo
     affiliation: POSTECH
-date-released: "2026-11-23"
-url: "https://devsangho.github.io/DETOX-public/"
+date-released: "2026-12-05"
+identifiers:
+  - type: other
+    value: "arXiv:2612.08621"
+    description: arXiv identifier
+url: "https://arxiv.org/abs/2612.08621"
 repository-code: "https://github.com/devsangho/DETOX-public"
 abstract: >-
   DETOX is a runtime defense for vision-language-action robot policies. It reads

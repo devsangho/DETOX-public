@@ -2,7 +2,10 @@
 
 > DETOX: Runtime Defense for Vision-Language-Action Models under Attack. Sangho Yun, Minsoo Kim and Hwanjo Yu (corresponding author), POSTECH. Project page: https://devsangho.github.io/DETOX-public/
 
-DETOX is a runtime defense for vision-language-action (VLA) robot policies. It reads only the robot's telemetry, scores each step against clean steps of the same physical context, and holds the robot before an attacked policy drops an object, pushes with excessive force, or moves at excessive speed. Paper and code: coming soon.
+DETOX is a runtime defense for vision-language-action (VLA) robot policies. It reads only the robot's telemetry, scores each step against clean steps of the same physical context, and holds the robot before an attacked policy drops an object, pushes with excessive force, or moves at excessive speed. Code: coming soon.
+
+- Paper: https://arxiv.org/abs/2612.08621
+- PDF: https://arxiv.org/pdf/2612.08621
 
 ## Key results
 - Simulation (LIBERO, 9,393 held-out episodes, two attacks: the BackdoorVLA checkpoint with its instruction trigger in LIBERO-Object and an instruction attack adapted from SABER on the public OpenVLA-OFT policy in LIBERO-Spatial): 388 of 391 defended harms flagged before onset (99.2%) at 0.56% false alarms in valid harm-free clean episodes (16 of 2,843); the replayed hold prevented 363 (92.8%).
@@ -35,7 +38,7 @@ On 9,393 held-out LIBERO episodes, DETOX flagged 388 of 391 defended harms befor
 The evidence covers three selected harm classes, three non-adaptive attacks in simulation, each on its own model and suite, and one backdoor on hardware with a capped gripper. On LIBERO-Object releases the alarm mostly came after the opening command, and 19.8% of all primary clean episodes alarmed.
 
 ### Are the paper and code available?
-Not yet. Both will be released later. This page shows the method, the results, and recorded UR5e gripper traces.
+The paper is on arXiv (2612.08621). The code will be released later.
 
 ## Abstract
 An attacker who alters the weights, the instruction, or the camera images of a vision-language-action (VLA) policy can make the robot drop an object, push with excessive force, or move at excessive speed. The owner cannot certify these components before deployment and must stop the harms at run time. Existing runtime defenses monitor the policy's inputs, internal states, or outputs, all of which such an attacker also influences. We ask whether the robot's own telemetry, which the attacker can change only by moving the robot, suffices to detect these harms in time to prevent them. We propose DETOX, which reads only this telemetry, scores each step against clean steps of the same physical context, and holds the robot when it raises an alarm. We fit it on clean runs and simulated physical faults and calibrate it on clean runs, without attack data. Under a backdoor and an instruction attack in simulation, DETOX alarmed before the onset of 99% of 391 abrupt releases, forceful contacts, and overspeeds, and its hold prevented 93%. Physical context raised the prevented backdoor-triggered releases from 10 to 37 of 63. DETOX alarmed in 0.56% of valid harm-free clean episodes and in 19.8% of all clean episodes, mostly in scenes where an object moved at initialization. On a UR5e arm with a capped opening speed, the online hold kept the grasp in 9 of 10 backdoor-triggered opening commands.
